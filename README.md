@@ -1,57 +1,40 @@
-🛒 Sistema de Punto de Venta (POS) en Consola con Python y SQLite
+# Sistema de Punto de Venta (POS) y Control de Tickets en Python + SQLite
 
-Sistema de gestión comercial desarrollado en Python con persistencia de datos en SQLite3. Permite administrar el catálogo de cajeros (usuarios), la cartera de clientes y el registro transaccional de ventas con integridad referencial y generación automática de marcas de tiempo.
+Aplicación de consola desarrollada en **Python** y **SQLite3** para gestionar las operaciones de cobro de una tienda, administrando el catálogo de cajeros (usuarios), clientes y el historial relacional de ventas.
 
-🚀 Características Principales
+---
 
-• Arquitectura Relacional (SQLite3): Tres tablas normalizadas (usuarios, clientes y ventas) vinculadas mediante llaves foráneas (FOREIGN KEY).
-• Integridad Referencial Activa: Implementación de PRAGMA foreign_keys = ON y reglas ON DELETE SET NULL para conservar el historial financiero aunque se elimine un usuario o cliente.
-• Consultas Avanzadas con LEFT JOIN y COALESCE: Reporte de ventas que cruza las tres tablas y maneja registros huérfanos sin romper la visualización.
-• Seguridad y Auditoría:
-	• Prevención de inyección SQL mediante consultas parametrizadas (?).
-	• Registro automático de fecha y hora local (datetime('now', 'localtime')) por cada ticket emitido.
-	• Manejo controlado de excepciones (try / except) para evitar cierres inesperados.
+## Características principales
 
-🗄️ Esquema de la Base de Datos
+* **Modelo de Datos Relacional (3 Tablas):** Gestión integrada de `usuarios`, `clientes` y `ventas` con integridad referencial activada (`PRAGMA foreign_keys = ON`).
+* **Preservación de Historial Contable:** Uso de reglas `ON DELETE SET NULL` en las llaves foráneas para que, si un usuario o cliente es eliminado, los tickets históricos de venta no se pierdan.
+* **Reportes con Consultas SQL Avanzadas:** Generación de historial de tickets combinando `LEFT JOIN` y `COALESCE` para mostrar el detalle de cajero y cliente incluso cuando algún registro asociado fue dado de baja.
+* **Seguridad contra Inyección SQL:** Todas las operaciones de inserción y borrado utilizan consultas parametrizadas (`?`).
+* **Registro Rápido de Ventas:** Modo de captura continua de tickets con sello automático de fecha y hora local (`datetime('now', 'localtime')`).
 
-El script genera automáticamente el archivo Tienda.db al ejecutarse por primera vez con la siguiente estructura:
-• usuarios: id (PK), nombre, tipo, turno
-• clientes: id (PK), nombre, tipo
-• ventas: id (PK), total, fecha, usuario_id (FK), cliente_id (FK)
+---
 
-🛠️ Requisitos e Instalación
+## Estructura de la Base de Datos (`Tienda.db`)
 
-No requiere librerías externas; utiliza exclusivamente la biblioteca estándar de Python (sqlite3).
-1. Clona este repositorio:bash
-git clone https://github.com/tu-usuario/sistema-punto-de-venta-sqlite.git
-cd sistema-punto-de-venta-sqlite
-Usa el código con precaución.
-2. Ejecuta el programa:bash
-python sistema_tienda.py
-Usa el código con precaución.
+* **`usuarios`**: `id` (PK), `nombre`, `tipo` (rol/puesto), `turno`.
+* **`clientes`**: `id` (PK), `nombre`, `tipo` (frecuente, mayorista, general).
+* **`ventas`**: `id` (PK), `total`, `fecha`, `usuario_id` (FK), `cliente_id` (FK).
 
-💻 Ejemplo de Uso
+---
 
-text
---- MENU PRINCIPAL ---
+## Requisitos y ejecución
 
-a) Insertar 
-b) Borrar 
-c) Mostrar 
-d) Ventas 
-e) Salir 
-Opcion: c
+### Requisitos
+* **Python 3.x** (utiliza únicamente la librería estándar `sqlite3`, sin dependencias externas).
 
---- MENU MOSTRAR ---
-1.- Usuarios 
-2.- Clientes 
-3.- Ventas 
-Opcion: 3
-
---- HISTORIAL DE VENTAS ---
-Ticket #1 | Fecha: 2026-12-21 17:00:12 | Total: $450.50 | Cajero 1: Ana López | Cliente 2: Carlos Ruiz
-Usa el código con precaución.
-
-👤 Autor
-
-Desarrollado por Armando Galarza Tovar — Ingeniero en Sistemas Computacionales.
+### Pasos para ejecutar
+1. Clona el repositorio:
+   ```bash
+   git clone https://github.com
+   cd tu-repositorio
+   ```
+2. Ejecuta el programa desde la terminal:
+   ```bash
+   python sistema_tienda.py
+   ```
+3. Al iniciar por primera vez, se creará automáticamente el archivo `Tienda.db` con sus tablas listas para operar.
